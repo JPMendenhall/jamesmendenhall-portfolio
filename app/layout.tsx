@@ -106,6 +106,14 @@ export default function RootLayout({
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            // Not counted: localhost, and a browser that opened jamesmendenhall.dev/?notme=1 (?notme=0 undoes it).
+            try {
+              if (/[?&]notme=1/.test(location.search)) localStorage.setItem('jm-no-analytics', '1');
+              if (/[?&]notme=0/.test(location.search)) localStorage.removeItem('jm-no-analytics');
+              if (location.hostname !== 'jamesmendenhall.dev' || localStorage.getItem('jm-no-analytics') === '1') {
+                window['ga-disable-G-B4ZGWRJW6V'] = true;
+              }
+            } catch (e) {}
             gtag('js', new Date());
             gtag('config', 'G-B4ZGWRJW6V');
           `}
